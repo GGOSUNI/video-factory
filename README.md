@@ -9,6 +9,11 @@
 >
 > 이 저장소는 **소개 페이지**입니다. 프로그램과 소스 코드는 판매처에서 받을 수 있습니다.
 
+
+## 데모 영상
+
+- [한국어](demo/VideoFactory_demo_ko.mp4) · [English](demo/VideoFactory_demo_en.mp4) · [日本語](demo/VideoFactory_demo_ja.mp4)
+
 ---
 
 ## 왜 만들었나 — 만드는 돈과 헛수고를 줄이려고
