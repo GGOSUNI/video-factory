@@ -1,141 +1,107 @@
 # 🎬 영상공장 (Video Factory)
 
-**녹화본 하나, 글 하나, 줄거리 한 줄 → 바로 올릴 수 있는 유튜브 영상.**
-편집·자막·목소리·버튜버 캐릭터·AI 영상·업로드까지 한 창에서, 전부 내 PC에서 돌아가는 Windows 앱입니다.
+**클로드에게 영상 편집을 직접 시키지 마세요. 도구를 쓰게 하면 토큰도 줄고 훨씬 효율적입니다.**
+
+녹화본 하나, 글 하나, 줄거리 한 단락 → 바로 올릴 수 있는 유튜브 영상.  
+편집·자막·목소리·버튜버 캐릭터·AI 영상·예약 업로드까지 한 창에서, 전부 내 PC 그래픽카드로 돌아가는 Windows 1인 영상 제작 앱입니다.
 
 ![영상공장](https://public-files.gumroad.com/pkcza9p0z7yyiyw3lbiexpcn7mik)
 
-> 🚀 **출시 예정** — Gumroad와 BOOTH에서 판매할 예정입니다. 출시되면 이곳에 구매 링크를 올립니다.
+> 🚀 **판매 중 (선착순 30명 얼리버드 할인)**
+> - **Gumroad (글로벌 / 카드·PayPal):** https://rlawndude8.gumroad.com/l/video-factory
+> - **BOOTH (일본 / 엔화):** https://nomed.booth.pm/items/9180355
+> - **크몽 (국내 원화):** 심사 등록 진행 중 (승인 후 링크 추가 예정)
 >
-> 이 저장소는 **소개 페이지**입니다. 프로그램과 소스 코드는 판매처에서 받을 수 있습니다.
-
-
-## 데모 영상
-
-- [한국어](demo/VideoFactory_demo_ko.mp4) · [English](demo/VideoFactory_demo_en.mp4) · [日本語](demo/VideoFactory_demo_ja.mp4)
+> 이 저장소는 **소개·문의 페이지**입니다. 설치 파일과 소스 코드는 위 판매처에서 받으실 수 있습니다.
 
 ---
 
-## 왜 만들었나 — 만드는 돈과 헛수고를 줄이려고
+## ▶ 풀 소개 영상 (YouTube)
 
-영상을 꾸준히 올리려면 돈이 듭니다. 편집을 맡기면 편마다, AI 영상 서비스는 장면 하나를 뽑을 때마다 돈이 나갑니다. 혼자 하는 채널이 그렇게는 오래 못 간다고 생각해서, **내 컴퓨터에서 · 돈을 덜 들이고 · 덜 헤매며** 영상을 뽑으려고 만든 프로그램입니다.
+- **한국어 (4분):** https://youtu.be/FdC3A5O-0TI
+- **English (5 min):** https://youtu.be/xhZDerK2RdA
+- **日本語 (5分):** https://youtu.be/BCsP5U91OG0
+- 짧은 앱 시연 클립: [한국어](demo/VideoFactory_demo_ko.mp4) · [English](demo/VideoFactory_demo_en.mp4) · [日本語](demo/VideoFactory_demo_ja.mp4)
 
-**① 만드는 돈 — 내 컴퓨터에서 뽑습니다**
-- AI 영상·목소리·받아쓰기·자막·편집이 모두 내 그래픽카드에서 돕니다. 장면 하나, 목소리 한 줄을 다시 뽑아도 따로 나가는 돈이 없습니다(전기요금만 듭니다).
-- 글(대본)만 Claude 가 씁니다. 정액 구독 안에서 돌아가서 대본을 여러 번 다시 써도 쓸 때마다 돈이 더 나가지 않습니다(구독 사용량 한도 안에서).
-- 프로그램은 한 번 사면 끝입니다. 다달이 내는 돈이 없습니다.
+---
 
-**② 시행착오 — 오래 걸리는 단계 전에 먼저 걸러 냅니다**
-- 대본은 점수를 매겨, 기준에 못 미치면 영상으로 넘어가기 전에 다시 씁니다.
-- AI 드라마는 사진 스토리보드로 샷마다 첫 장면을 먼저 봅니다. 몇 분씩 걸리는 영상을 뽑기 전에 구도와 인물을 확인합니다.
-- 이상하게 나온 샷만 골라 다시 뽑습니다. 한 편을 통째로 다시 돌리지 않습니다.
-- 통편은 컷·자막·쇼츠를 따로 다시 만들 수 있고, 받아쓰기는 다시 하지 않습니다.
-- 직접 채널을 돌리며 겪은 실패를 고친 작업 규칙(스킬북)이 같이 들어 있어, 같은 데서 다시 헤매지 않고 시작할 수 있습니다.
+## 왜 만들었나 — 편집은 도구가, 대본·지시만 AI가
 
-**③ 토큰 — 새는 곳을 막았습니다**
-- Claude 를 부를 때 PC 의 설정과 연결 도구가 통째로 딸려 들어가지 않게 했습니다. 개발 중 한 번에 49만 토큰이 나가던 호출이 고친 뒤 1,400 토큰이 됐습니다(약 350분의 1, 개발 PC 실측).
-- 답의 모양을 정해 놓고 받아서 군말로 나가는 토큰이 없습니다.
-- 부를 때마다 쓴 토큰을 작업 기록에 남겨, 어디에 얼마나 썼는지 볼 수 있습니다.
-- 실측: 쇼츠 대본 한 편은 입력 약 1만·출력 약 2천 토큰, 5시간 41분 게임 녹화본 한 편(자막 다듬기·쇼츠 고르기·제목과 설명)은 입력 약 10만·출력 약 1.6만 토큰입니다.
-- 영상·목소리·자막은 내 PC 에서 만들어 토큰이 들지 않습니다.
+영상을 꾸준히 올리려면 비용이 쌓입니다. 편집 외주는 편마다, AI 영상 서비스는 샷마다 과금되고, Claude에게 편집 과정을 매번 직접 짜게 하면 토큰만 늘고 결과도 흔들립니다. **내 PC에서 · 비용을 줄이고 · 시행착오를 줄이며** 영상을 꾸준히 뽑기 위해 만든 프로그램입니다.
 
-## 방송인과 AI 드라마 제작에 맞춰져 있습니다
+**① 로컬 처리로 추가 과금 최소화**
+- AI 영상·목소리·음성 인식·자막·컷 편집이 모두 내 PC 그래픽카드에서 돌아갑니다. 장면이나 대사 한 줄을 다시 뽑아도 앱·클라우드 렌더 추가 비용이 들지 않습니다(Claude 계정 요금·전기료 별도).
+- 프로그램은 **1회 구매·구독 없음**입니다.
 
-**방송하는 분(스트리머)**
-- 방송 녹화본·다시보기 한 편을 넣으면 말 없는 곳을 자르고 자막·쇼츠·썸네일·제목까지 한 번에 나옵니다.
-- 치지직·유튜브 다시보기 주소를 넣으면 채팅이 몰린 구간을 쇼츠 후보로 먼저 올립니다.
-- 끝난 판의 리플레이에서 가장 좋은 장면(POTG)을 찾아 클립으로 만듭니다.
-- 쓰던 버츄얼 캐릭터(VTube Studio·Warudo·VSeeFace)가 그대로 쇼츠 진행자가 됩니다.
-- 방송 배경음으로 틀 1~3시간 플레이리스트 영상도 만듭니다.
+**② 오래 걸리는 작업 전 사전 검증**
+- 대본은 점수 미달 시 자동 재작성합니다.
+- AI 드라마는 몇 시간 걸리는 영상 렌더 전에 **사진 스토리보드**로 구도·얼굴을 먼저 확인하고, 이상한 샷만 골라 다시 뽑습니다.
 
-**AI 드라마 만드는 분**
-- 줄거리 한 단락이 스토리보드 → 인물 시트 → 사진 스토리보드 → 샷마다 영상 → 목소리·소리·자막까지 한 흐름으로 이어집니다.
-- 인물 시트로 샷이 바뀌어도 같은 얼굴을 유지합니다.
-- 대사마다 연기 지시를 붙일 수 있고, 샷 크기·앵글·카메라 움직임은 샷마다 고칠 수 있습니다.
-- 오래 걸리는 생성은 밤새 대기열로 돌리고, 이상한 샷만 다시 뽑습니다.
+**③ 토큰 절약 구조**
+- 무거운 영상·음성·편집 처리는 내 PC 도구가 맡고, Claude는 대본·기획과 도구 호출 지시만 담당합니다.
+- 개발 중 1회 호출당 49만 토큰이 새던 설정·MCP 일괄 로딩을 막아 1,400 토큰 수준으로 줄였고, 작업별 토큰 사용량을 기록합니다.
 
-## 무엇을 하나요
+---
 
-| | 넣는 것 | 나오는 것 |
+## 주요 기능 한눈에 보기
+
+| 기능 | 넣는 것 | 나오는 것 |
 |---|---|---|
-| 🎮 **게임 녹화 → 풀 편집** | 녹화 파일 | 무음 컷 · 자막 · 쇼츠 · 썸네일 · 제목을 한 번에 |
-| 📰 **글 하나 → 더빙 쇼츠** | 커뮤니티 글 · 뉴스 기사 | Claude가 대본을 쓰고, 목소리 · 모션 그래픽 · 버튜버 캐릭터가 들어간 쇼츠 |
-| 🎞 **줄거리 → AI 드라마** | 줄거리 한 단락 | 스토리보드 → 캐릭터 시트(모든 컷에서 같은 얼굴) → 컷마다 AI 영상 → 연기 · 음악 · 다국어 자막 |
+| 🎮 **통편 (녹화본 자동 편집)** | 게임 녹화본 · 방송 VOD | 무음 컷 · 자막(SRT) · 쇼츠 여러 편 · 썸네일 · 제목·설명·챕터 (치지직·유튜브 채팅 급증 구간 우선 추천) |
+| 🏆 **POTG 탐지** | 탐지된 모든 PC 게임 녹화본·지원 리플레이 | 하이라이트 구간 자동 채점·시간 탐지 및 클립 자동 편집 |
+| 📰 **쇼츠 공장 & 버츄얼 진행** | 커뮤니티 글 · 뉴스 기사 | 대본·더빙·자막·모션 그래픽 + **VTube Studio / Warudo / VSeeFace** 연동 캐릭터 진행·끝 총평 |
+| 🎞 **AI 드라마** | 줄거리 한 단락 | 스토리보드 → 인물 시트(샷마다 같은 얼굴 유지) → 사진 스토리보드 확인 → 샷별 AI 영상 → 연기 지시 음성·효과음·BGM·다국어 자막 |
 
-그 밖에 **POTG 찾기**, **뜨는 영상 찾기**, **작업 대기열**(밤새 돌려두고 끝나면 업로드), **올린 영상 통계**(참여 조회수 · CTR · 30초 이탈)까지 들어 있습니다.
+그 밖에 **세션(작업별 Claude 대화창 분리 + 소통방·기억 파일)**, **핫파인더(9개국 급상승 탐색)**, **1~3시간 BGM 플레이리스트**, **밤새 대기열·유튜브/인스타/스레드 예약 업로드**, **성과 분석(CTR·이탈률·제목 A/B)**까지 지원합니다. (앱 UI·제작 언어: 한국어 · English · 日本語)
 
-## Claude Code로 만들었고, Claude Code와 함께 쓸 때 가장 좋습니다
+---
 
-모든 기능은 앱 버튼으로 쓸 수 있지만, Claude Code와 같이 쓰는 걸 강력히 추천합니다.
-데이터 폴더에서 `claude`를 열고 원하는 걸 말하면 됩니다. 예) *"1화 7번 컷, 차가 카메라 옆을 지나가게 다시 만들어줘"*
+## Claude Code 연동 & 기본 스킬북 5종 (권장 사용법)
 
-이상한 게 보이면 앱의 **[✉ Claude에게]** 칸에 한 줄 적고 Claude Code에 *"요청 확인해"* 라고 하면, 화면 · 로그 · 상태를 같이 읽고 처리합니다.
+모든 기능은 앱 버튼으로도 직접 쓸 수 있지만, **직접 조작하기보다 Claude Code에게 말로 시켜 앱의 도구를 호출해 돌리는 방식을 권장합니다.**
 
-## 버튜버 캐릭터 연동 (강력 추천)
+실전 채널 운영에서 다듬은 **스킬(작업 규칙 모음) 5종**이 기본 포함되어 있습니다.
+- **카메라 워크** — 촬영감독처럼 샷 크기·앵글·카메라 움직임 결정
+- **연기** — 표정·몸짓·대사 톤 지시
+- **연출 지시** — 내가 준 지시를 모아 두어 반복 지시 방지
+- **효과음** — 합성음 대신 실제 녹음된 효과음 선별
+- **편집** — 다시 말한 구간·긴 쉼 컷과 자막·줌 분리 적용
 
-없어도 동작하지만, **VTube Studio(2D)** 또는 **Warudo / VSeeFace(3D)** 를 연결하면
-캐릭터가 쇼츠 내내 목소리에 맞춰 움직이고, 분위기에 따라 표정이 바뀌고, 마지막에 한마디까지 합니다.
-얼굴을 드러내지 않고도 채널의 얼굴을 만들 수 있습니다.
-
-> *지루한 일은 앱과 Claude에게 맡기고, 아낀 시간으로 좋은 콘텐츠를 만드세요.*
+앱 내 **[✉ Claude에게]** 기능으로 화면·로그를 함께 보며 바로 수정할 수 있습니다.
 
 ---
 
 ## 구성과 가격
 
-| | 가격 | 포함 |
+| 옵션 | 가격 | 포함 내용 |
 |---|---|---|
-| **설치판** | **$89** (얼리버드: 선착순 30명 $19 할인) | Windows 설치 파일, 업데이트, 사용 설명서 (한국어 · 영어 · 일본어, 스크린샷 포함) |
-| **소스 옵션** | **+$50** | 전체 Python 소스 (UI, 엔진, Claude 프롬프트, ComfyUI 워크플로, 설치 스크립트), 기술 문서, 인계 메모, Claude Code가 구조를 바로 이해하는 `CLAUDE.md` |
+| **설치판** | **$89** (선착순 30명 얼리버드 $19 할인) / BOOTH ¥9,800(얼리버드) | Windows 설치 파일, 한·영·일 사용 설명서(PDF), 기본 스킬북 5종, 앱 내 업데이트(버전별 체크포인트 보관) |
+| **설치판 + 소스** | **+$50** (합계 $139) / BOOTH ¥18,800 | 설치판 구성 전부 + Python 전체 소스(UI·엔진·프롬프트·ComfyUI 워크플로·설치 스크립트), 기술·인수인계 문서, `CLAUDE.md` |
 
-## 업데이트와 지원
+---
 
-- 업데이트가 자주 나옵니다. 기능 방향이 바뀔 수 있어서 **모든 버전의 설치 파일을 보관**합니다. 새 버전이 안 맞으면 예전 버전으로 돌아가 계속 쓸 수 있습니다.
-- **지원: 구매 후 1주일간 버그 수정.** 소스를 직접 고친 버전은 지원하지 않습니다.
-- 문의: **tomcat_777@naver.com**
+## 필요 사양 & 안내
 
-## 필요 사양
-
-- Windows 10/11 64비트 (Mac · Linux 미지원)
-- NVIDIA RTX GPU 권장, **AI 영상은 VRAM 16GB**
-- **메인 메모리(RAM): AI 영상은 48GB 이상 권장** (VRAM 16GB 기준, 12GB 카드는 64GB 이상). 모자라면 NVMe SSD 로 넘겨 느려집니다
-- 디스크 약 10GB (AI 영상까지 쓰면 여유 공간 약 100GB)
-- **본인의 Claude 구독(Claude Code) 또는 Anthropic API 키**
-- 선택: VTube Studio / Warudo / VSeeFace, YouTube 계정
-
-## 알아두실 점
-
-- AI 영상 속도는 GPU에 따라 다릅니다. RTX 16GB 카드에서 컷 하나에 1.5~3분 (실측: RTX 5080, Wan 2.2, 640×1120, 5초 컷 — 텍스트에서 약 3분, 이미지에서 약 2분 20초). 3분짜리 드라마는 몇 시간이 걸리므로 **대기열에 넣고 밤새 돌리는 방식**입니다.
-- **샘플 드라마(고스트 카마로 1화)는 개발자 PC에서 MiniMax H3로 만들었습니다.** 제품에 포함된 영상 모델은 **Wan 2.2**(Apache-2.0, 상업 이용 가능)라서 같은 줄거리라도 결과가 다르게 보일 수 있습니다.
-- Claude 사용량은 본인 구독에서 나갑니다. Civitai · Hugging Face의 LoRA는 각각 약관이 있으니 받을 때 확인하세요.
-- YouTube 정책(AI 표시, 반복 콘텐츠)과 저작권은 사용자 책임입니다. 수익을 보장하지 않습니다.
-
-## 라이선스 (요약)
-
-- 본인(또는 본인 회사) PC에 설치해서 사용. **만든 영상은 상업적으로 사용할 수 있습니다.**
-- 소스 옵션 구매 시 본인 용도로 소스 수정 가능.
-- 앱이나 수정본의 재배포 · 재판매, 남을 위한 서비스 운영은 금지 (만든 영상을 의뢰인에게 납품하는 건 괜찮습니다). 전체 조건은 다운로드에 포함된 `LICENSE.md`.
-
-## 환불
-
-디지털 상품이라 **다운로드 후에는 환불되지 않습니다.** 구매 전에 샘플 영상, 스크린샷, 사용 설명서를 꼭 확인해 주세요.
-설명대로 동작하지 않는 경우(파일이 안 열림 등)에는 교체하거나 환불해 드립니다.
+- **OS:** Windows 10/11 64비트 전용 (Mac · Linux 미지원)
+- **GPU:** NVIDIA RTX 권장 (**VRAM 16GB 이상은 AI 영상 제작에만 필요**, 쇼츠·통편은 더 낮은 사양에서도 동작)
+- **RAM / 저장 공간:** AI 영상 시 RAM **48GB 이상 권장**(12GB GPU는 64GB 이상) · 기본 약 10GB (AI 영상 모델 포함 약 100GB 여유)
+- **필수 계정:** 본인 **Claude 유료 구독(Claude Pro / Max · Claude Code)** 또는 **Anthropic API 키** (계정 요금·전기료 별도)
+- **AI 모델 고지:** 예시 드라마는 개발 PC에서 제작되었으며, **판매판 기본 영상 모델은 Wan 2.2(Apache-2.0, 상업 이용 가능)**이므로 결과물이 다를 수 있습니다.
+- **라이선스 & 환불:** 구매자 1인의 본인 PC 여러 대 설치 가능, 제작한 영상은 상업적 이용·납품 가능(앱·소스 재배포/재판매/SaaS 금지). 디지털 상품 특성상 다운로드 후 단순 변심 환불 불가(결함 시 교환·환불). 구매 후 **1주일간 버그 수정 지원** (`tomcat_777@naver.com`, 소스 직접 수정본 제외).
 
 ---
 
 <details>
-<summary><b>English</b></summary>
+<summary><b>English Summary</b></summary>
 
-**A Windows app that turns a game recording, an online post, or a one-paragraph plot into videos you can upload to YouTube right away** — editing, subtitles, voice, VTuber character, AI video and upload in one window, all running on your own PC.
+**Stop making Claude edit your videos directly — make it drive local tools instead.**
 
-- **Game recording → full edit**: cuts silences, adds subtitles, makes Shorts, thumbnails and titles.
-- **One post → dubbed Shorts**: Claude writes the script; voice, motion graphics and a VTuber character.
-- **A plot → AI drama**: storyboard → character sheets → AI video per shot → voice acting, music, multilingual subtitles.
-- POTG finder, trending video finder, overnight queue, uploaded-video stats.
+**Video Factory** is a one-time-purchase Windows desktop app where local GPU tools handle silence cutting, subtitles, voice cloning, VTuber hosts (VTube Studio / Warudo / VSeeFace), POTG highlight detection, and AI drama (ComfyUI + **Wan 2.2**, Apache-2.0), while Claude only writes scripts and calls tools via 5 bundled skills.
 
-**Installer $89** (early bird $19 off, first 30 buyers) · **Source option +$50**
-Requires Windows 10/11, NVIDIA RTX (16 GB VRAM for AI video), your own Claude subscription or Anthropic API key.
+- **Full 5-min Walkthrough (YouTube):** https://youtu.be/xhZDerK2RdA
+- **Gumroad (Global, early bird for first 30):** https://rlawndude8.gumroad.com/l/video-factory
+- **BOOTH (Japan):** https://nomed.booth.pm/items/9180355
 
-**Coming soon** on Gumroad and BOOTH.
+**Requirements:** Windows 10/11 64-bit, NVIDIA RTX GPU (16 GB VRAM & 48 GB+ RAM recommended for AI video; lower specs work for Shorts/VOD editing), and your own Claude subscription (Claude Code) or Anthropic API key.
 
 </details>
